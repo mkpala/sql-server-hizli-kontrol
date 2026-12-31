@@ -29,3 +29,8 @@ Single read-only T-SQL health check script (no install, zero writes) that surfac
 
 - **English Backup-Only Check (MIT):** [mkpala/sql-server-backup-check](https://github.com/mkpala/sql-server-backup-check)
 - **Client-Ready PowerShell HTML Risk Report ($19 one-time):** [SQL Server Backup & Recovery Risk Report (Gumroad)](https://kerempala.gumroad.com/l/nboed) — generates a standalone branded HTML report with risk scores, FULL/DIFF/LOG gaps, `copy_only`/restore history checks, and remediation actions.
+
+### Scope & Limitations (Important)
+This script is a **fast day-1 handover triage**, not proof of recoverability:
+- It queries `msdb` metadata only — it **cannot** prove that backup files exist on disk, are uncorrupted, or can be restored within your RTO/RPO.
+- Real verification requires **testing actual restores** (or continuous log shipping / automated restore jobs). See [SQL Server Science — Proving the Restore](https://www.sqlserverscience.com/series/proving-the-restore/) for a thorough guide.
